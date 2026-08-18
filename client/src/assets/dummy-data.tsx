@@ -22,7 +22,7 @@ export const plansData = [
     {
         id: 'starter',
         name: 'Starter',
-        price: '$15',
+        price: 'Rs 355',
         desc: 'Try our basic plan.',
         credits: 25,
         features: [
@@ -36,7 +36,7 @@ export const plansData = [
     {
         id: 'pro',
         name: 'Pro',
-        price: '$39',
+        price: 'Rs 500',
         desc: 'Perfect for small businesses.',
         credits: 80,
         features: [
@@ -51,7 +51,7 @@ export const plansData = [
     {
         id: 'ultra',
         name: 'Ultra',
-        price: '$100',
+        price: 'Rs 1000',
         desc: 'For growing businesses and agencies.',
         credits: 300,
         features: [

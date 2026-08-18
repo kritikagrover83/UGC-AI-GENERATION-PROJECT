@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import type { Project } from "../types";
 
@@ -8,24 +8,17 @@ type Props = {
   forCommunity?: boolean;
 };
 
-const ProjectCard = ({
-  gen,
-  setGenerations,
-  forCommunity = false,
-}: Props) => {
+const ProjectCard = (props: Props) => {
+  const { gen } = props;
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="mb-4 break-inside-avoid">
       <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition group">
-
         {/* Preview */}
         <div
           className={`relative overflow-hidden ${
-            gen.aspectRatio === "9:16"
-              ? "aspect-[9/16]"
-              : "aspect-video"
+            gen.aspectRatio === "9:16" ? "aspect-[9/16]" : "aspect-video"
           }`}
         >
           {gen.generatedImage && (
@@ -63,11 +56,11 @@ const ProjectCard = ({
           </p>
 
           <div className="flex items-center justify-between mt-4">
-            <span className="text-xs text-violet-400">
-              {gen.aspectRatio}
-            </span>
+            <span className="text-xs text-violet-400">{gen.aspectRatio}</span>
 
             <button
+              type="button"
+              aria-label={`View ${gen.productName}`}
               onClick={() => navigate(`/result/${gen.id}`)}
               className="text-sm text-violet-400 hover:text-violet-300"
             >
@@ -75,7 +68,6 @@ const ProjectCard = ({
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
